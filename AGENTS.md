@@ -31,7 +31,7 @@ The installable plugin lives under `custom_plugins/youtube_chapters/`. The repos
 ## Development Environment
 
 - Python: `>=3.11`
-- RHFest hook: Python 3.12, installed with `uv python install 3.12`
+- RHFest hook: Python 3.15, installed with `uv python install 3.15`
 - Dependency manager: `uv`
 - Lint/format hooks: `prek` plus `ruff`
 - CI validation: native `RotorHazard/rhfest-action@v4.0.0`
@@ -63,10 +63,10 @@ uv run ruff check .
 uv run ruff format .
 ```
 
-Run RHFest validation from the repository root with uv (which provisions Python 3.12):
+Run RHFest validation from the repository root with uv (which provisions Python 3.15):
 
 ```bash
-uvx --python 3.12 rhfest@4.0.0
+uvx --python 3.15 rhfest@4.0.0
 ```
 
 ## Coding Conventions
