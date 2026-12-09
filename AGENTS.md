@@ -31,9 +31,10 @@ The installable plugin lives under `custom_plugins/youtube_chapters/`. The repos
 ## Development Environment
 
 - Python: `>=3.11`
+- RHFest hook: Python 3.15, installed with `uv python install 3.15`
 - Dependency manager: `uv`
 - Lint/format hooks: `prek` plus `ruff`
-- CI validation: RHFest via `ghcr.io/rotorhazard/rhfest-action:v3.0.1`
+- CI validation: native `RotorHazard/rhfest-action@v4.0.0`
 
 Set up dependencies from the repository root:
 
@@ -62,10 +63,10 @@ uv run ruff check .
 uv run ruff format .
 ```
 
-Run RHFest validation locally when Docker is available:
+Run RHFest validation from the repository root with uv (which provisions Python 3.15):
 
 ```bash
-docker run --rm --pull=always -v .:/repo ghcr.io/rotorhazard/rhfest-action:latest
+uvx --python 3.15 rhfest@4.0.0
 ```
 
 ## Coding Conventions
@@ -84,10 +85,10 @@ docker run --rm --pull=always -v .:/repo ghcr.io/rotorhazard/rhfest-action:lates
 Before handing off changes, run the narrowest relevant checks:
 
 - Python/plugin change: `uv run ruff check .` and `uv run ruff format .`, or `uv run prek run --all-files`.
-- Manifest/community-plugin change: run RHFest validation when Docker is available.
+- Manifest/community-plugin change: run the pinned RHFest CLI above or `uv run prek run rhfest --all-files`.
 - README/install-script change: review commands manually and run formatting/lint checks where applicable.
 
-If a command cannot run because local dependencies, Docker, network access, or RotorHazard runtime are unavailable, state that explicitly in the handoff.
+If a command cannot run because local dependencies, Python, network access, or RotorHazard runtime are unavailable, state that explicitly in the handoff.
 
 ## Git and Generated Files
 
